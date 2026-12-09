@@ -1,69 +1,53 @@
 import "./FeedPage.css";
-import { useEffect, useState, type FC } from "react";
-import { Button, Spinner } from "react-bootstrap";
+import { useEffect, useRef } from "react";
+import { Alert, Button } from "react-bootstrap";
 import { useNavigate, useParams } from "react-router-dom";
 import { ROUTES } from "../../Routes";
 import { SignVideo } from "../../components/SignMedia/SignMedia";
-import { getFeedCard } from "../../modules/dehydrationApi";
-import type { SignFeedItem } from "../../modules/types";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { loadFeedSign, setSignLike } from "../../store/feedSlice";
 
-/** Страница «Лента»: одна услуга на весь экран с видео */
-export const FeedPage: FC = () => {
+export function FeedPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+  const user = useAppSelector((state) => state.auth.user);
+  const { sign, error } = useAppSelector((state) => state.feed);
+  const nextRoute = useRef<string | null>(null);
 
-  // Загруженная карточка и :id, для которого она загружена
-  const [loaded, setLoaded] = useState<{
-    id?: string;
-    sign: SignFeedItem | null;
-    failed?: boolean;
-  }>();
-  // Пока карточка для текущего :id не пришла — показываем загрузку
-  const loading = !loaded || loaded.id !== id;
-  const sign = loaded?.sign ?? null;
-
-  // Загружаем карточку при открытии страницы и при смене :id в адресе
   useEffect(() => {
-    let ignore = false;
+    if (nextRoute.current !== null && nextRoute.current === id) {
+      nextRoute.current = null;
+      return;
+    }
 
-    const fromId = id === undefined ? undefined : Number(id);
-    getFeedCard(Number.isInteger(fromId) ? fromId : undefined)
-      .then((card) => {
-        if (!ignore) setLoaded({ id, sign: card });
-      })
-      .catch((error: unknown) => {
-        console.error("Не удалось загрузить услугу", error);
-        if (!ignore) setLoaded({ id, sign: null, failed: true });
-      });
-
-    // Ответ на устаревший запрос (если :id успел смениться) игнорируется
-    return () => {
-      ignore = true;
-    };
-  }, [id]);
-
-  // Стрелка «Следующая запись»: после последней услуги лента начинается сначала
-  const handleNext = () => {
-    getFeedCard(sign?.id, Boolean(sign))
-      .then((next) => {
-        // navigate может вернуть Promise — результат перехода не нужен
-        if (next) void navigate(`${ROUTES.FEED}/${next.id}`);
-      })
-      .catch((error: unknown) => {
-        console.error("Не удалось перейти к следующей услуге", error);
-      });
-  };
-
-  if (loading) {
-    return (
-      <div className="screen screen--flush feed-loader">
-        <Spinner animation="border" />
-      </div>
+    const parsedId = Number(id);
+    const request = dispatch(
+      loadFeedSign({
+        id: Number.isSafeInteger(parsedId) ? parsedId : undefined,
+      }),
     );
-  }
+    return () => request.abort();
+  }, [dispatch, id, user]);
+
+  const handleNext = async () => {
+    if (!sign) return;
+    const result = await dispatch(loadFeedSign({ id: sign.id, next: true }));
+    if (!loadFeedSign.fulfilled.match(result) || !result.payload) return;
+
+    const nextId = String(result.payload.id);
+    if (nextId === id) return;
+    nextRoute.current = nextId;
+    void navigate(`${ROUTES.FEED}/${nextId}`);
+  };
 
   return (
     <div className="screen screen--flush">
+      {error && (
+        <Alert variant="danger" className="feed-error">
+          {error}
+        </Alert>
+      )}
       <article className="sign-card">
         <SignVideo
           key={sign?.id ?? "empty"}
@@ -80,9 +64,7 @@ export const FeedPage: FC = () => {
                 <p>{sign.description}</p>
               </>
             ) : (
-              <h2>
-                {loaded?.failed ? "Не удалось загрузить услугу" : "Лента пуста"}
-              </h2>
+              !error && <h2>Лента пуста</h2>
             )}
           </div>
 
@@ -104,12 +86,17 @@ export const FeedPage: FC = () => {
             )}
 
             {sign && (
-              // Гость не может ставить лайки — кнопка неактивна
               <Button
-                className={`icon-btn heart${sign.isLiked ? " liked" : ""}`}
-                disabled
-                aria-label="В избранное (нужен вход)"
-                title="Войдите, чтобы ставить лайки"
+                className={`icon-btn heart${user && sign.isLiked ? " liked" : ""}`}
+                disabled={!user}
+                onClick={() =>
+                  void dispatch(
+                    setSignLike({ id: sign.id, like: sign.isLiked ? 0 : 1 }),
+                  )
+                }
+                aria-label={sign.isLiked ? "Снять лайк" : "Поставить лайк"}
+                aria-pressed={Boolean(user && sign.isLiked)}
+                title={user ? undefined : "Войдите, чтобы ставить лайки"}
               >
                 <svg viewBox="0 0 24 24" width="22" height="22">
                   <path d="M12 21s-8-5.5-8-11a5 5 0 0110-1 5 5 0 0110 1c0 5.5-8 11-8 11z" />
@@ -133,4 +120,4 @@ export const FeedPage: FC = () => {
       </article>
     </div>
   );
-};
+}

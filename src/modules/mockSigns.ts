@@ -1,9 +1,6 @@
 import { SIGNS_MOCK } from "./mock";
-import type { SignFeedItem, SignFilters, SignList } from "./types";
-
-// В этой лабораторной данные берутся только из mock-объектов, без бэкенда.
-// Функции повторяют контракт методов веб-сервиса, поэтому при подключении
-// к API достаточно заменить их тело на fetch(`/api/dehydration/...`).
+import type { SignFeedItem, SignList } from "../api/Api";
+import type { SignFilters } from "./types";
 
 const published = () =>
   SIGNS_MOCK.filter((sign) => sign.status === "Опубликован").sort(
@@ -23,7 +20,7 @@ const getMaxCoefficient = (search?: string): number =>
   );
 
 /** GET /api/dehydration/signs?search&min&max */
-export const getSigns = async (
+export const getMockSigns = async (
   filters: SignFilters = {},
 ): Promise<SignList> => {
   const search = filters.search?.trim() || undefined;
@@ -53,7 +50,7 @@ export const getSigns = async (
  * Без id — первая услуга, с id — первая с id >= :id, с next — следующая после :id.
  * После последней услуги возвращается первая. null — лента пуста (404).
  */
-export const getFeedCard = async (
+export const getMockFeedCard = async (
   id?: number,
   next = false,
 ): Promise<SignFeedItem | null> => {

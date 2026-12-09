@@ -167,3 +167,9 @@
   justify-content: center;
   color: #1ca7d2;
 }
+
+.feed-error {
+  position: absolute;
+  inset: 12px 12px auto;
+  z-index: 3;
+}

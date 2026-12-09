@@ -15,7 +15,7 @@ interface Props {
 
 /**
  * Фильтр плитки: поиск по названию и диапазон коэффициента обезвоживания.
- * Значения хранятся в состоянии родителя, фильтр применяется по кнопке.
+ * Фильтр применяется по кнопке.
  */
 export const SignsFilter: FC<Props> = ({
   search,
@@ -37,6 +37,7 @@ export const SignsFilter: FC<Props> = ({
         type="search"
         className="search-input"
         placeholder="Поиск по названию"
+        aria-label="Поиск по названию"
         value={search}
         onChange={(event) => onSearchChange(event.target.value)}
       />

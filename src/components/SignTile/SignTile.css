@@ -82,3 +82,35 @@
   justify-content: center;
   min-height: 45px;
 }
+
+.tile-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+}
+
+.tile-delete {
+  position: absolute;
+  top: 42px;
+  right: 8px;
+  z-index: 2;
+  border: none;
+  cursor: pointer;
+}
+
+.tile-delete svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #1ca7d2;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tile-delete:hover,
+.tile-delete:focus-visible {
+  background: #fff;
+}

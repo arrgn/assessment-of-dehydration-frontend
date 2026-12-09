@@ -54,3 +54,39 @@ body {
   gap: 0;
   overflow: hidden;
 }
+
+.phone-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.request-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background: rgb(255 255 255 / 62%);
+  color: #116782;
+}
+
+.form-screen {
+  padding: 20px 16px;
+  background: #f5f5f5;
+}
+
+.form-screen h1 {
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+}
+
+.form-screen form {
+  display: grid;
+  gap: 12px;
+}
+
+.form-screen .form-label {
+  margin-bottom: 4px;
+}

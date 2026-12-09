@@ -1,8 +1,8 @@
 import { MINIO_URL } from "./media";
-import type { SignListItem } from "./types";
+import type { SignListItem } from "../api/Api";
 
 // Коллекция mock-объектов в формате ответа GET /api/dehydration/signs.
-// Пустые vidSrc / imgSrc — чтобы показать изображение и видео по умолчанию.
+// Пустые vidSrc / imgSrc — чтобы показать изображение по умолчанию.
 export const SIGNS_MOCK: SignListItem[] = [
   {
     id: 1,

@@ -1,5 +1,5 @@
-import { useState, type FC } from "react";
-import { DEFAULT_IMAGE, DEFAULT_VIDEO } from "../../modules/media";
+import { useState } from "react";
+import { DEFAULT_IMAGE, mediaProxyUrl } from "../../modules/media";
 
 interface ImageProps {
   src: string;
@@ -7,48 +7,48 @@ interface ImageProps {
   alt?: string;
 }
 
-/**
- * Изображение услуги. Если поле imgSrc пустое или файл не загрузился
- * (например, MinIO недоступен) — показывается изображение по умолчанию.
- */
-export const SignImage: FC<ImageProps> = ({ src, className, alt = "" }) => {
-  const [failed, setFailed] = useState(false);
+export function SignImage({ src, className, alt = "" }: ImageProps) {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
   return (
     <img
       className={className}
-      src={!src || failed ? DEFAULT_IMAGE : src}
+      src={!src || failedSrc === src ? DEFAULT_IMAGE : mediaProxyUrl(src)}
       alt={alt}
-      onError={() => setFailed(true)}
+      onError={() => setFailedSrc(src)}
     />
   );
-};
+}
 
 interface VideoProps {
   src: string;
   poster: string;
+  autoPlay?: boolean;
   className?: string;
 }
 
-/**
- * Видео услуги. При пустом vidSrc или ошибке загрузки подставляются
- * видео и обложка по умолчанию.
- */
-export const SignVideo: FC<VideoProps> = ({ src, poster, className }) => {
-  const [failed, setFailed] = useState(false);
-  const useDefault = !src || failed;
+export function SignVideo({
+  src,
+  poster,
+  className,
+  autoPlay = true,
+}: VideoProps) {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  if (!src || failedSrc === src) {
+    return <SignImage src={poster} className={className} />;
+  }
 
   return (
     <video
       className={className}
-      src={useDefault ? DEFAULT_VIDEO : src}
-      poster={useDefault || !poster ? DEFAULT_IMAGE : poster}
-      autoPlay
+      src={mediaProxyUrl(src)}
+      poster={mediaProxyUrl(poster) || (autoPlay ? DEFAULT_IMAGE : undefined)}
+      autoPlay={autoPlay}
       muted
-      loop
+      loop={autoPlay}
       playsInline
-      preload="auto"
-      onError={() => setFailed(true)}
+      preload={autoPlay ? "auto" : "metadata"}
+      onError={() => setFailedSrc(src)}
     />
   );
-};
+}

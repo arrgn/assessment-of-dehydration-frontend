@@ -71,3 +71,9 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+.bottom-nav .nav-btn span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-left: 2px;
+}
