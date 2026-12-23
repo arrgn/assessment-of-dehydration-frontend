@@ -17,6 +17,26 @@ npm run lint
 
 Vite проксирует запросы `/api/…` в NestJS и `/media/…` в MinIO на порту `9000`. Конфигурация прокси используется также в `npm run preview`.
 
+Приложение доступно по базовому пути `/assessment-of-dehydration-frontend/`, в том числе в режимах `dev` и `preview`.
+
+### HTTPS и PWA
+
+Для локального HTTPS сгенерируйте сертификаты и добавьте IP ноутбука в список доменов:
+
+```bash
+mkcert create-ca
+mkcert create-cert --domains localhost 127.0.0.1 ::1 <IP-ноутбука>
+```
+
+Файлы `cert.key`, `cert.crt`, `ca.key` и `ca.crt` не коммитятся. Сервер и preview используют `cert.key` / `cert.crt` и слушают все интерфейсы:
+
+```bash
+npm run dev      # https://localhost:3000/assessment-of-dehydration-frontend/
+npm run preview  # после npm run build
+```
+
+Чтобы браузер на телефоне доверял сертификату, установите `ca.crt` в доверенные корневые сертификаты устройства. На GitHub Pages (`*.github.io`) приложение работает с mock-данными без бэкенда.
+
 ## Страницы
 
 | Страница   | Путь                 | Действия                                                                             |

@@ -146,3 +146,8 @@ vite.config.ts.timestamp-*
 dist
 dist-ssr
 *.local
+
+# Локальные сертификаты HTTPS
+*.key
+*.crt
+*.pem
