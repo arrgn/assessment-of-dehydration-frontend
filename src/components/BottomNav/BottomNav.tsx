@@ -65,7 +65,7 @@ export function BottomNav() {
             <button
               key={key}
               type="button"
-              className="nav-btn"
+              className="nav-btn nav-btn--label"
               onClick={handleLogout}
             >
               {icon}
@@ -96,7 +96,9 @@ export function BottomNav() {
               search:
                 key === "SIGNS" ? signFilterParams(filters).toString() : "",
             }}
-            className="nav-btn"
+            className={
+              key === "LOGIN" ? "nav-btn nav-btn--label" : "nav-btn"
+            }
             aria-label={label}
             title={label}
           >

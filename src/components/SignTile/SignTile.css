@@ -81,6 +81,24 @@
   align-items: center;
   justify-content: center;
   min-height: 45px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 360px) {
+  .tile-badge {
+    padding: 3px 7px;
+    font-size: 11px;
+  }
+
+  .tile-title {
+    min-height: 40px;
+    padding: 10px 6px;
+    font-size: 13px;
+  }
+
+  .tile-delete {
+    top: 36px;
+  }
 }
 
 .tile-link {

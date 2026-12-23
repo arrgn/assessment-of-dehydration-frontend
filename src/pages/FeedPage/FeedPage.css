@@ -173,3 +173,59 @@
   inset: 12px 12px auto;
   z-index: 3;
 }
+
+@media (min-width: 700px) {
+  .sign-bottom {
+    left: 24px;
+    right: 24px;
+    bottom: 24px;
+    gap: 12px;
+  }
+
+  .sign-info {
+    padding: 16px 18px;
+  }
+
+  .sign-info h2 {
+    font-size: 22px;
+  }
+
+  .sign-info p {
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  .sign-actions {
+    width: 52px;
+  }
+
+  .sign-actions .icon-btn {
+    width: 52px;
+  }
+
+  .sign-actions .icon-btn.heart {
+    height: 52px;
+  }
+
+  .sign-actions .icon-btn.arrow {
+    min-height: 52px;
+    border-radius: 26px;
+  }
+
+  .sign-actions .icon-btn svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .tag {
+    padding: 6px 0;
+    font-size: 12px;
+  }
+
+  .feed-error {
+    right: auto;
+    left: 50%;
+    width: min(560px, calc(100% - 48px));
+    transform: translateX(-50%);
+  }
+}
