@@ -1,5 +1,25 @@
 import react from "@vitejs/plugin-react";
-import { defineConfig, type ProxyOptions } from "vite";
+import { copyFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { defineConfig, type Plugin, type ProxyOptions } from "vite";
+
+const REPO_NAME = "assessment-of-dehydration-frontend";
+
+/** GitHub Pages отдаёт 404 для неизвестных путей, поэтому копируем index.html. */
+function spaFallback(): Plugin {
+  let outDir = "dist";
+
+  return {
+    name: "spa-fallback",
+    apply: "build",
+    configResolved(config) {
+      outDir = config.build.outDir;
+    },
+    closeBundle() {
+      copyFileSync(resolve(outDir, "index.html"), resolve(outDir, "404.html"));
+    },
+  };
+}
 
 const proxy: Record<string, ProxyOptions> = {
   "/api": {
@@ -14,7 +34,8 @@ const proxy: Record<string, ProxyOptions> = {
 };
 
 export default defineConfig({
-  plugins: [react()],
+  base: `/${REPO_NAME}/`,
+  plugins: [react(), spaFallback()],
   server: {
     port: 3000,
     strictPort: true,

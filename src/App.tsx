@@ -11,7 +11,9 @@ function App() {
   const user = useAppSelector((state) => state.auth.user);
 
   return (
-    <BrowserRouter>
+    <BrowserRouter
+      basename={import.meta.env.BASE_URL.replace(/\/$/, "") || "/"}
+    >
       <Routes>
         <Route element={<AppLayout />}>
           <Route path={ROUTES.FEED} element={<FeedPage />} />

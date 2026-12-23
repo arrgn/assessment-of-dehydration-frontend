@@ -1,4 +1,5 @@
 import { isAxiosError } from "axios";
+import { isMockOnly } from "../modules/mockMode";
 import { Api, type RequestParams } from "./Api";
 
 export const signsApi = new Api({
@@ -20,6 +21,8 @@ export async function readPublicSign<T>(
   request: () => Promise<T>,
   mock: () => Promise<T>,
 ): Promise<T> {
+  if (isMockOnly()) return mock();
+
   try {
     return await request();
   } catch (error) {

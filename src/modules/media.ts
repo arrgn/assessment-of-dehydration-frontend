@@ -1,5 +1,5 @@
 export const MINIO_URL = "/media/dehydration/";
-export const DEFAULT_IMAGE = "/DefaultImage.svg";
+export const DEFAULT_IMAGE = `${import.meta.env.BASE_URL}DefaultImage.svg`;
 
 /** Перенаправляет абсолютные адреса объектов MinIO из API через прокси Vite. */
 export function mediaProxyUrl(src: string): string {
