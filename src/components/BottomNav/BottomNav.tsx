@@ -65,11 +65,12 @@ export function BottomNav() {
             <button
               key={key}
               type="button"
-              className="nav-btn nav-btn--label"
+              className="nav-btn nav-btn--logout"
               onClick={handleLogout}
+              aria-label="Выход"
+              title="Выход"
             >
               {icon}
-              <span>Выход</span>
             </button>
           );
         }
@@ -96,14 +97,11 @@ export function BottomNav() {
               search:
                 key === "SIGNS" ? signFilterParams(filters).toString() : "",
             }}
-            className={
-              key === "LOGIN" ? "nav-btn nav-btn--label" : "nav-btn"
-            }
+            className="nav-btn"
             aria-label={label}
             title={label}
           >
             {icon}
-            {key === "LOGIN" && <span>{label}</span>}
           </Nav.Link>
         );
       })}
